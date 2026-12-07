@@ -24,7 +24,6 @@ export {
   RoleType,
   ManagedRoleType,
   NewUserRole,
-  ScopeGrant,
 } from '../lib/model/user.js';
 export { DayOpeningHours } from '../lib/model/day-opening-hours.js';
 export { OpeningHours } from '../lib/model/opening-hours.js';
