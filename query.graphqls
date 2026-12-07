@@ -84,6 +84,7 @@ type VisitPlanner {
   email: String
   phoneNumber: String
   remoteSignIn: Boolean!
+  isAppointmentSchedulingAllowed: Boolean!
 }
 
 type LabelType {
@@ -155,11 +156,11 @@ type Location {
 
 type Workflow {
   id: ID!
+  location: Location!
   name: String!
-  usesLlm: Boolean!
-  viewCount: Int!
   definition: JSON!
   updatedAt: Date!
+  workflowGroupId: ID
 }
 
 type LocationAppointmentSettings {
@@ -306,6 +307,7 @@ type User {
 type Role {
   id: ID!
   type: String!
+  managed: Boolean!
   location: Location
 }
 
@@ -641,8 +643,22 @@ type ChangedTicketLabel {
   labels: [TicketLabel!]!
 }
 
-type MCPClient {
-  name: String!
+type UserNotification {
+  id: ID!
+  type: String! # String, so that we don't need to deploy graphql when introducing new types
+  title: String!
+  body: String!
+  url: String!
+  location: Location
+  ticket: Ticket
+  readAt: Date
+  createdAt: Date!
+}
+
+type UserNotifications {
+  unreadCount: Long!
+  # Sorted by createdAt, newest first.
+  items: [UserNotification!]!
 }
 
 input AppointmentFilter {
@@ -656,6 +672,7 @@ type Query {
   locations: [Location!]!
   location(id: ID!): Location
   inputField(id: ID!): InputField
+  workflow(id: ID!): Workflow
   ticket(id: ID!): Ticket
   ticketSearch(
     locationId: ID!
@@ -690,7 +707,7 @@ type Query {
     locationId: ID!
   ): UserAppointmentsAvailability
   line(id: ID!): Line
-  mcpClient(id: String!): MCPClient
+  notifications: UserNotifications!
 }
 
 type Subscription {
@@ -769,4 +786,6 @@ type Subscription {
   Notifies whenever Service Clarity results change for a specified ticket.
   """
   clarityChanged(ticketId: ID!): TicketClarity!
+
+  unreadNotificationCountChanged: UserNotifications!
 }

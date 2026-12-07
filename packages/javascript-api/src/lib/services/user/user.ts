@@ -1,7 +1,7 @@
 import { Desk } from '../../model/desk.js';
 import { Line } from '../../model/line.js';
 import { Location } from '../../model/location.js';
-import { User } from '../../model/user.js';
+import { NewUserRole, User } from '../../model/user.js';
 import {
   IdOrObject,
   extractId,
@@ -22,7 +22,9 @@ export function list(location: IdOrObject<Location>): Promise<User[]> {
 }
 
 export function create(
-  user: Pick<User, 'email' | 'firstName' | 'lastName' | 'roles'>,
+  user: Pick<User, 'email' | 'firstName' | 'lastName'> & {
+    roles: NewUserRole[];
+  },
 ): Promise<User> {
   const { email, firstName, lastName, roles } = user;
   if (!email || typeof email !== 'string') {

@@ -45,7 +45,7 @@ export const UserService = {
    * @returns {Promise.<User>} a Promise that resolves with the new created User, or rejects if
    * something went wrong.
    * @throws Error when the user's first name, last name, email or roles are missing, or invalid.
-   * @see UserRole
+   * @see NewUserRole
    */
   create,
 

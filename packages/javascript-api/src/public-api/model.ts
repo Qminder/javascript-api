@@ -18,7 +18,14 @@ export { TicketStatus } from '../lib/model/ticket/ticket-status.js';
 export { TicketExtraText } from '../lib/model/ticket/ticket-extra-text.js';
 export { TicketExtraUrl } from '../lib/model/ticket/ticket-extra-url.js';
 export { TicketExtraOption } from '../lib/model/ticket/ticket-extra-option.js';
-export { User } from '../lib/model/user.js';
+export {
+  User,
+  UserRole,
+  RoleType,
+  ManagedRoleType,
+  NewUserRole,
+  ScopeGrant,
+} from '../lib/model/user.js';
 export { DayOpeningHours } from '../lib/model/day-opening-hours.js';
 export { OpeningHours } from '../lib/model/opening-hours.js';
 export { OpeningHoursException } from '../lib/model/opening-hours-exception.js';

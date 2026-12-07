@@ -116,19 +116,17 @@ describe('User service', function () {
     // UserService.create(userdata)
 
     it('Sends the user roles as a JSON array', function () {
-      const user: Omit<User, 'id' | 'desk' | 'selectedLocation' | 'picture'> = {
+      const user: Parameters<typeof UserService.create>[0] = {
         email: 'test@qminder.com',
         firstName: 'Jon',
         lastName: 'Snow',
         roles: [
           {
-            id: 1234,
             type: 'CLERK',
             location: 1234,
           },
           {
-            id: 1235,
-            type: 'CLERK',
+            type: 'MANAGER',
             location: 1235,
           },
         ],
